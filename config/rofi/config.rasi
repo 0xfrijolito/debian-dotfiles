@@ -1,0 +1,83 @@
+configuration {
+    modi: "drun,run,window";
+    font: "JetBrains Mono 11";
+    show-icons: true;
+    terminal: "kitty";
+    drun-display-format: "{name}";
+    disable-history: false;
+    hide-scrollbar: true;
+    display-drun: "Apps";
+    display-run: "Run";
+    display-window: "Windows";
+}
+
+* {
+    bg: #fdf6e3;
+    bg-alt: #eee8d5;
+    fg: #586e75;
+    fg-alt: #93a1a1;
+    accent: #268bd2;
+    urgent: #dc322f;
+
+    background-color: @bg;
+    text-color: @fg;
+    margin: 0;
+    padding: 0;
+    spacing: 0;
+}
+
+window {
+    width: 35%;
+    border: 2px;
+    border-color: @accent;
+    border-radius: 6px;
+    padding: 12px;
+}
+
+inputbar {
+    children: [prompt, entry];
+    background-color: @bg-alt;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin: 0 0 10px 0;
+}
+
+prompt {
+    background-color: inherit;
+    text-color: @accent;
+    margin: 0 10px 0 0;
+}
+
+entry {
+    background-color: inherit;
+    placeholder: "Buscar...";
+    placeholder-color: @fg-alt;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    fixed-height: false;
+}
+
+element {
+    padding: 6px 8px;
+    border-radius: 4px;
+    spacing: 8px;
+}
+
+element selected {
+    background-color: @bg-alt;
+    text-color: @accent;
+}
+
+element-icon {
+    size: 20px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}

@@ -1,0 +1,90 @@
+%% arXiv Technical Report starter — simple two-column technical-report /
+%% conference-paper layout.
+%%
+%% simpleConference.sty IS bundled with this download: it is a standalone
+%% styling package (not a CTAN package), distributed from its own GitHub
+%% repo, so there is no TeX Live copy to fall back to. Based on the classic
+%% latex8.sty two-column conference layout.
+%%
+%% Source: https://github.com/ruohoruotsi/latex-template-arxiv-preprint
+%% Licence: MIT, (c) 2017 Ruoho Ruotsi -- verified in the repo's own
+%% LICENSE file.
+%%
+%% NOTE: this is a DIFFERENT package from the already-catalogued
+%% "arxiv-style" template (kourgeorge/arxiv-style, single-column
+%% NeurIPS-derived preprint look) -- this one is a two-column
+%% technical-report/conference layout with its own simpleConference.sty.
+%%
+%% This is a \usepackage, not a document class: it restyles the plain
+%% article class rather than replacing it.
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage{simpleConference}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{url,hyperref}
+
+\begin{document}
+
+\title{Your Title Here}
+
+%% Upstream's sample hardcoded the original author's personal email
+%% (iroro@alumni.cmu.edu) -- replaced with a placeholder throughout.
+\author{Ada Lovelace \\
+\\
+Technical Report \\
+Springfield, USA \\
+\today
+\\
+\\
+ada@example.edu \\
+}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+Replace this with your abstract. A good abstract states the problem, what
+you did, and what you found --- in that order, and without citations.
+\end{abstract}
+
+\section{Introduction}
+Start here. Cite prior work like this~\cite{knuth1984texbook}. The
+Introduction is the most important section of a technical report: by the
+time a reader finishes it, they have usually already decided whether to
+keep reading. State the problem, why it matters, why it is hard, why it
+has not been solved before, and what your approach contributes ---
+answering those five questions in five short paragraphs is a reliable
+structure and keeps the section focused rather than meandering.
+
+\section{Related Work}
+Situate your work relative to what came before. Group related work by
+approach rather than by chronology, and be explicit about how your method
+differs from each cluster --- a reader should be able to tell, from this
+section alone, what is genuinely new here.
+
+\section{Method}
+\label{sec:method}
+Describe what you did in enough detail that a reader could reproduce it.
+This layout's narrow (twocolumn) measure suits short paragraphs and
+numbered steps better than long unbroken prose --- break the description
+into subsections if the method has several distinct stages.
+
+\section{Results}
+\label{sec:results}
+Present your results. State what you measured, how, and what you found,
+in that order. Report negative or inconclusive results honestly rather
+than omitting them --- a technical report is a record, not a pitch.
+
+\section{Conclusion}
+Say what it means: summarize the contribution, its limits, and what a
+reader should try next if they want to build on it.
+
+\section*{Acknowledgements}
+Thank whoever helped.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+
+\end{document}

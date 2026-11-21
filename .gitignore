@@ -1,0 +1,10 @@
+# Archivos temporales y del sistema
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Cachés y estados locales
+*.pyc
+__pycache__/
+.cache/

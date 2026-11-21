@@ -1,0 +1,4 @@
+# Configure HDMI-1 monitor to 1920x1080 at 144Hz
+if command -v xrandr >/dev/null 2>&1; then
+    xrandr --output HDMI-1 --mode 1920x1080 --rate 144.01
+fi

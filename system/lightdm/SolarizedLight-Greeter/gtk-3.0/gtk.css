@@ -1,0 +1,135 @@
+/* Solarized8 Light theme for lightdm-gtk-greeter */
+
+* {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10pt;
+}
+
+#panel_window {
+    background-color: rgba(238, 232, 213, 0.92);
+    color: #586e75;
+    border-bottom: 1px solid #93a1a1;
+    box-shadow: none;
+    padding: 2px 8px;
+}
+
+#panel_window menubar,
+#panel_window menubar > menuitem {
+    background-color: transparent;
+    color: #586e75;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+#panel_window menubar > menuitem:hover {
+    background-color: #fdf6e3;
+    color: #268bd2;
+}
+
+#login_window {
+    background-color: #fdf6e3;
+    color: #586e75;
+    border: 2px solid #268bd2;
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(7, 54, 66, 0.14);
+    padding: 16px 20px;
+}
+
+#login_window box {
+    background-color: transparent;
+}
+
+#user_combobox button,
+combobox button {
+    background-color: #eee8d5;
+    background-image: none;
+    color: #586e75;
+    border: 1px solid #93a1a1;
+    border-radius: 4px;
+    box-shadow: none;
+    padding: 7px 12px;
+}
+
+#user_combobox button:hover,
+combobox button:hover {
+    border-color: #268bd2;
+    color: #268bd2;
+}
+
+#password_entry,
+entry {
+    background-color: #eee8d5;
+    background-image: none;
+    color: #586e75;
+    caret-color: #268bd2;
+    border: 1px solid #93a1a1;
+    border-radius: 4px;
+    box-shadow: none;
+    padding: 8px 12px;
+    min-width: 220px;
+}
+
+#password_entry:focus,
+entry:focus {
+    border: 2px solid #268bd2;
+    padding: 7px 11px;
+}
+
+#login_button,
+button {
+    background-color: #eee8d5;
+    background-image: none;
+    color: #586e75;
+    border: 1px solid #93a1a1;
+    border-radius: 4px;
+    box-shadow: none;
+    padding: 7px 16px;
+}
+
+#login_button {
+    background-color: #268bd2;
+    color: #fdf6e3;
+    border: 1px solid #268bd2;
+    font-weight: bold;
+}
+
+#login_button:hover {
+    background-color: #2aa198;
+    border-color: #2aa198;
+}
+
+#cancel_button:hover,
+button:hover {
+    border-color: #268bd2;
+    color: #268bd2;
+}
+
+menu,
+.menu,
+popover {
+    background-color: #fdf6e3;
+    color: #586e75;
+    border: 1px solid #268bd2;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+menuitem {
+    background-color: transparent;
+    color: #586e75;
+    border-radius: 4px;
+    padding: 6px 10px;
+}
+
+menuitem:hover {
+    background-color: #eee8d5;
+    color: #268bd2;
+}
+
+#greeter_infobar,
+infobar {
+    background-color: #eee8d5;
+    color: #dc322f;
+    border: 1px solid #dc322f;
+    border-radius: 4px;
+}

@@ -1,0 +1,10 @@
+# Herramientas cientificas de Python (instaladas en entorno de usuario / venv)
+ipython
+jupyter
+ipykernel
+ipywidgets
+euporie
+jupytext
+flatlatex
+numpy
+matplotlib

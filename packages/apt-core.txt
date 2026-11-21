@@ -1,0 +1,105 @@
+# Paquetes esenciales de usuario (Debian 13 Trixie)
+# Instalar con:
+#   grep -vE '^\s*(#|$)' packages/apt-core.txt | xargs sudo apt install -y
+
+# --- X11, Window Manager y Sesion ---
+xorg
+xinit
+x11-xserver-utils
+i3
+lightdm
+lightdm-gtk-greeter
+light-locker
+xss-lock
+picom
+rofi
+dunst
+libnotify-bin
+feh
+maim
+slop
+xclip
+arandr
+lxappearance
+lxpolkit
+gnome-keyring
+
+# --- Terminal, Shell y Editores ---
+kitty
+neovim
+vim
+bash-completion
+tree
+jq
+fastfetch
+git
+curl
+wget
+7zip
+unzip
+
+# --- Fuentes e Iconos ---
+fonts-jetbrains-mono
+fonts-font-awesome
+fonts-dejavu
+fonts-liberation
+fonts-noto-color-emoji
+adwaita-icon-theme
+papirus-icon-theme
+
+# --- Audio, Red y Energia ---
+pipewire
+pipewire-alsa
+pipewire-audio
+pipewire-pulse
+wireplumber
+pulseaudio-utils
+pavucontrol
+playerctl
+brightnessctl
+network-manager
+network-manager-applet
+bluez
+blueman
+
+# --- Taller Cientifico (LaTeX, Lectura, Python, Ofimatica) ---
+texlive-latex-recommended
+texlive-latex-extra
+texlive-science
+texlive-pictures
+texlive-publishers
+texlive-bibtex-extra
+texlive-fonts-recommended
+texlive-fonts-extra
+texlive-lang-english
+texlive-lang-spanish
+texlive-xetex
+texlive-luatex
+biber
+latexmk
+zathura
+zathura-pdf-poppler
+python3-pip
+python3.13-venv
+python3-pygments
+golang
+nodejs
+npm
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-draw
+libreoffice-math
+libreoffice-gtk3
+
+# --- Archivos y Navegacion ---
+pcmanfm
+gvfs
+gvfs-backends
+xdg-utils
+xdg-user-dirs
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+# Repositorios externos (opcional):
+# brave-browser
+# mullvad-vpn

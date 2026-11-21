@@ -1,0 +1,58 @@
+# i3status configuration file — Solarized8 Light
+
+general {
+    colors = true
+    interval = 5
+    color_good = "#859900"
+    color_degraded = "#b58900"
+    color_bad = "#dc322f"
+}
+
+order += "wireless _first_"
+order += "ethernet _first_"
+order += "disk /"
+order += "memory"
+order += "cpu_usage"
+order += "volume master"
+order += "battery all"
+order += "tztime local"
+
+wireless _first_ {
+    format_up = "WiFi: %essid (%quality)"
+    format_down = ""
+}
+
+ethernet _first_ {
+    format_up = "Eth: %ip"
+    format_down = ""
+}
+
+disk "/" {
+    format = "Disk: %avail"
+}
+
+memory {
+    format = "RAM: %used/%total"
+    threshold_degraded = "10%"
+}
+
+cpu_usage {
+    format = "CPU: %usage"
+}
+
+volume master {
+    format = "Vol: %volume"
+    format_muted = "Vol: muted"
+    device = "default"
+}
+
+battery all {
+    format = "Bat: %status %percentage %remaining"
+    format_down = ""
+    last_full_capacity = true
+    low_threshold = 15
+}
+
+tztime local {
+    format = "%Y-%m-%d %H:%M"
+}
