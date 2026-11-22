@@ -1,0 +1,13 @@
+# Drivers privativos de NVIDIA con soporte CUDA runtime/driver (Debian 13 Trixie)
+# Requiere habilitar los componentes 'contrib' y 'non-free' en /etc/apt/sources.list
+# Instalar junto con los headers del kernel actual:
+#   sudo apt install -y linux-headers-$(uname -r) $(grep -vE '^\s*(#|$)' packages/apt-nvidia.txt)
+
+linux-headers-amd64
+firmware-misc-nonfree
+nvidia-driver
+nvidia-smi
+
+# Opcional: solo si necesitas compilar codigo CUDA (.cu) desde fuente con nvcc
+# (~2-3 GB de dependencias). NO es necesario para Ollama, PyTorch ni LLMs locales:
+# nvidia-cuda-toolkit

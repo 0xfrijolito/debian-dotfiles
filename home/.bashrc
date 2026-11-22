@@ -123,7 +123,7 @@ export PATH=$PATH:~/go/bin
 
 
 # Added by Antigravity CLI installer
-export PATH="/home/frijolito/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # Default desktop apps
 export TERMINAL=kitty

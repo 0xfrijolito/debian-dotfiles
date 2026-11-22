@@ -26,7 +26,7 @@ exec --no-startup-id lxpolkit
 exec --no-startup-id dunst
 exec --no-startup-id picom -b
 exec --no-startup-id gnome-keyring-daemon --start --components=secrets
-exec_always --no-startup-id feh --bg-fill /home/frijolito/Pictures/o9dyd7139bga1.png
+exec_always --no-startup-id sh -c 'feh --bg-fill "$HOME/Pictures/o9dyd7139bga1.png"'
 
 # Volume controls (PipeWire / PulseAudio)
 set $refresh_i3status killall -SIGUSR1 i3status

@@ -21,7 +21,9 @@ Para la apariencia se eligió **Solarized8 Light** (junto con `JetBrains Mono`, 
 
 ### 1. Base del Sistema y Sesión
 - **Distribución:** Debian GNU/Linux 13 (*Trixie*), kernel `linux-image-amd64`.
-- **Servidor gráfico:** `Xorg` (`x11`), con `~/.xsessionrc` configurando el monitor `HDMI-1` a `1920x1080 @ 144Hz` vía `xrandr`.
+- **Servidor gráfico:** `Xorg` (`x11`), con `~/.xsessionrc` configurable de forma interactiva (por ejemplo `HDMI-1` a `1920x1080 @ 144Hz` vía `xrandr`).
+- **GPU y cómputo acelerado (opcional):** Drivers privativos de **NVIDIA** (`nvidia-driver`, incluye `libcuda1` para LLMs locales, PyTorch, Ollama, etc.) listados en `packages/apt-nvidia.txt` (probado con **RTX 4060**). `nvidia-cuda-toolkit` queda como opcional solo para compilar código CUDA con `nvcc`.
+- **Almacenamiento secundario (opcional):** Soporte en `install.sh` para montar discos secundarios/externos en `/mnt/HDD1TB` vía `/etc/fstab` por `UUID` con `nofail,x-gvfs-show` (visible en la barra lateral de PCManFM como unidad independiente) y mostrar su espacio libre en `i3status`.
 - **Inicio de sesión y bloqueo:** `LightDM` + `lightdm-gtk-greeter` con sesión por defecto en `i3` y tema CSS propio (`SolarizedLight-Greeter`). Bloqueo automático en suspensión y cierre de tapa mediante `light-locker`.
 - **Audio, Red y Energía:** `PipeWire` + `WirePlumber` + `pavucontrol` + `playerctl`; `NetworkManager` (`nm-applet`), `BlueZ` (`blueman-applet`) y `brightnessctl`.
 
@@ -65,9 +67,10 @@ Para la apariencia se eligió **Solarized8 Light** (junto con `JetBrains Mono`, 
 ```text
 debian-dotfiles/
 ├── README.md                  # Filosofía y documentación del sistema
-├── install.sh                 # Script de instalación con respaldo automático
+├── install.sh                 # Instalador interactivo (pantalla, disco, NVIDIA/CUDA, LightDM)
 ├── packages/
 │   ├── apt-core.txt           # Paquetes esenciales de usuario (por categoría)
+│   ├── apt-nvidia.txt         # Drivers privativos de NVIDIA y CUDA Toolkit
 │   ├── apt-manual-full.txt    # Fotografía completa de `apt-mark showmanual`
 │   └── python-scientific.txt  # Herramientas científicas de Python
 ├── home/                      # Dotfiles de $HOME (.bashrc, .bash_aliases, .profile, .latexmkrc, .xsessionrc, .fehbg)
@@ -96,20 +99,23 @@ Para las herramientas científicas de Python (recomendado en entorno virtual o c
 pip3 install --user -r packages/python-scientific.txt
 ```
 
-### 2. Desplegar los dotfiles
+### 2. Desplegar los dotfiles (instalador interactivo)
 
-`install.sh` guarda una copia de seguridad en `~/.dotfiles-backup-YYYYMMDD_HHMMSS` antes de sobrescribir archivos existentes:
+`install.sh` guarda una copia de seguridad en `~/.dotfiles-backup-YYYYMMDD_HHMMSS` antes de sobrescribir archivos existentes y realiza **preguntas intermedias** para adaptar la configuración al hardware del equipo:
+
+- **Monitor y tasa de refresco:** permite configurar salida, resolución y Hz (ej. `1920x1080 @ 144Hz`) o dejar modo estándar.
+- **Tipo de equipo:** desactiva el indicador de batería en `i3status` si es una PC de escritorio.
+- **Disco secundario / externo:** permite añadir un disco ya formateado a `/etc/fstab` (por `UUID` con `nofail,x-gvfs-show`, montado en `/mnt/HDD1TB` por defecto) y mostrarlo en `i3status`.
+- **Paquetes esenciales:** instalación opcional de `packages/apt-core.txt`.
+- **GPU NVIDIA y CUDA:** habilita `contrib non-free`, instala `packages/apt-nvidia.txt` + headers del kernel y avisa si Secure Boot está activo (MOK).
+- **Tema de LightDM:** instalación opcional en `/etc/lightdm` y `/usr/share/themes`.
 
 ```bash
 chmod +x install.sh
 ./install.sh
 ```
 
-Para instalar también la configuración y el tema de **LightDM** en `/etc/lightdm` y `/usr/share/themes`:
-
-```bash
-./install.sh --with-lightdm
-```
+También admite ejecución sin preguntas (`./install.sh --non-interactive`) o forzar la instalación de LightDM (`./install.sh --with-lightdm`).
 
 ### 3. Primer arranque de Neovim
 

@@ -49,6 +49,7 @@ fdisk
 feh
 file
 findutils
+firmware-misc-nonfree
 firmware-nvidia-graphics
 firmware-sof-signed
 fonts-dejavu
@@ -186,6 +187,8 @@ libzstd1
 lightdm
 lightdm-gtk-greeter
 light-locker
+linux-headers-6.12.115+deb13.1-amd64
+linux-headers-amd64
 linux-image-amd64
 linux-sysctl-defaults
 locales
@@ -218,6 +221,8 @@ network-manager-applet
 nftables
 nodejs
 npm
+nvidia-driver
+nvidia-smi
 openssh-client
 openssl-provider-legacy
 os-prober

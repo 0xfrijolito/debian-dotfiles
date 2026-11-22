@@ -1,2 +1,2 @@
 #!/bin/sh
-feh --no-fehbg --bg-fill '/home/frijolito/Pictures/o9dyd7139bga1.png' 
+feh --no-fehbg --bg-fill "$HOME/Pictures/o9dyd7139bga1.png"
