@@ -5,7 +5,7 @@
 
 Configuración completa de mi sistema **Debian GNU/Linux 13 (Trixie)** con **i3wm**, **Neovim**, **LaTeX** y paleta **Solarized8 Light**.
 
-![debian-dotfiles configuracion -- nvim con latex + visor + navegador con musica ](./docs/images/workspace-editor.png)
+![debian-dotfiles configuracion -- nvim con latex + visor + navegador con musica ](./docs/images/2026-12-02_12-24-54.png)
 
 ---
 
